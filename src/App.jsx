@@ -84,7 +84,19 @@ function CampaignList({ campaigns, isAdmin }) {
     <div className="campaign-list">
       <div className="hero-section">
         <h1>Make a Difference Today</h1>
-        <p>Support causes that matter to you. Every donation counts.</p>
+        <p>Support causes that matter to you. Every donation counts towards building a better world.</p>
+        <div style={{ marginTop: '2rem' }}>
+          <span style={{ 
+            display: 'inline-block', 
+            background: 'rgba(255, 255, 255, 0.2)', 
+            padding: '0.5rem 1rem', 
+            borderRadius: '2rem', 
+            fontSize: '0.875rem',
+            border: '1px solid rgba(255, 255, 255, 0.3)'
+          }}>
+            🌟 {campaigns.length} Active Campaigns
+          </span>
+        </div>
       </div>
       
       <div className="campaigns-grid">
@@ -108,7 +120,7 @@ function CampaignList({ campaigns, isAdmin }) {
               </div>
               <div className="campaign-meta">
                 <span className="category">{campaign.category}</span>
-                <span className="organizer">by {campaign.organizer}</span>
+                <span className="organizer">👤 by {campaign.organizer}</span>
               </div>
               <div className="campaign-actions">
                 <Link to={`/campaign/${campaign.id}`} className="btn btn-primary">
@@ -247,16 +259,20 @@ function CampaignDetail({ campaigns, setCampaigns, isAdmin }) {
               onClick={() => setShowDonationForm(true)} 
               className="btn btn-primary btn-large"
             >
-              Donate Now
+              💝 Donate Now
             </button>
           </div>
 
           <div className="campaign-info">
             <div className="info-item">
-              <strong>Category:</strong> {campaign.category}
+              <strong>Category:</strong> 
+              <span className="category">{campaign.category}</span>
             </div>
             <div className="info-item">
               <strong>End Date:</strong> {campaign.endDate}
+            </div>
+            <div className="info-item">
+              <strong>Organizer:</strong> {campaign.organizer}
             </div>
           </div>
         </div>
@@ -342,7 +358,7 @@ function CampaignDetail({ campaigns, setCampaigns, isAdmin }) {
               </div>
 
               <button type="submit" className="btn btn-primary btn-large">
-                Donate ${donationAmount}
+                💳 Donate ${donationAmount}
               </button>
             </form>
           </div>
